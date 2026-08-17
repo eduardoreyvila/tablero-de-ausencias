@@ -1,0 +1,492 @@
+:root{
+    --bg:#F1F4F0;
+    --panel:#FFFFFF;
+    --ink:#16221F;
+    --ink-soft:#5A6B65;
+    --ink-faint:#8B9A94;
+    --line:#DCE2DA;
+    --line-strong:#C3CCC3;
+    --primary:#1F3B36;
+    --primary-soft:#2C5049;
+    --primary-tint:#E7EEEB;
+    --amber:#E0972F;
+    --amber-tint:#FBF0DD;
+    --brick:#BD5B45;
+    --brick-tint:#F8E7E2;
+    --teal:#3F8F7A;
+    --teal-tint:#E4F1EC;
+    --radius:10px;
+    --shadow: 0 1px 2px rgba(22,34,31,0.06), 0 4px 16px rgba(22,34,31,0.05);
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    display:flex;
+    flex-direction:column;
+  }
+  #app{
+    width:100%;
+    max-width:1100px;
+    margin:0 auto;
+    padding:0 18px 60px;
+    min-height:100%;
+    display:flex;
+    flex-direction:column;
+  }
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif; margin:0;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  button{font-family:inherit; cursor:pointer;}
+  ::selection{background:var(--amber-tint);}
+
+  /* ---------- Topbar ---------- */
+  .topbar{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 0 14px;
+    border-bottom:1px solid var(--line);
+    margin-bottom:20px;
+    gap:12px;
+  }
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand-mark{
+    width:34px; height:34px; border-radius:8px;
+    background:var(--primary);
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:15px;
+    flex-shrink:0;
+  }
+  .brand-text h1{font-size:18px; letter-spacing:-0.01em; color:var(--primary);}
+  .brand-text span{font-size:11.5px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.08em;}
+  .user-chip{
+    display:flex; align-items:center; gap:10px;
+    background:var(--panel); border:1px solid var(--line);
+    border-radius:999px; padding:5px 6px 5px 12px;
+    box-shadow:var(--shadow);
+  }
+  .user-chip .who{font-size:13px; font-weight:600;}
+  .user-chip .role{font-size:11px; color:var(--ink-faint);}
+  .user-chip button{
+    background:var(--primary-tint); color:var(--primary-soft);
+    border:none; border-radius:999px; padding:6px 12px; font-size:12px; font-weight:600;
+  }
+  .user-chip button:hover{background:var(--primary); color:#fff;}
+
+  /* ---------- Login ---------- */
+  #login-screen{
+    flex:1; display:flex; align-items:center; justify-content:center; padding:20px 0;
+  }
+  .login-card{
+    width:100%; max-width:440px;
+    background:var(--panel); border:1px solid var(--line); border-radius:16px;
+    padding:32px 28px; box-shadow:var(--shadow);
+  }
+  .login-card .eyebrow{
+    font-size:11px; text-transform:uppercase; letter-spacing:.12em; color:var(--amber);
+    font-weight:600; margin-bottom:6px; display:block;
+  }
+  .login-card h2{font-size:22px; color:var(--primary); margin-bottom:4px;}
+  .login-card p{font-size:13.5px; color:var(--ink-soft); margin:0 0 22px;}
+  .user-list{display:flex; flex-direction:column; gap:8px;}
+  .user-option{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    border:1px solid var(--line); border-radius:10px; padding:12px 14px;
+    background:#fff; text-align:left; transition:border-color .12s, background .12s;
+  }
+  .user-option:hover{border-color:var(--primary-soft); background:var(--primary-tint);}
+  .user-option .u-name{font-weight:600; font-size:14px;}
+  .user-option .u-meta{font-size:12px; color:var(--ink-faint); margin-top:2px;}
+  .u-area-dot{width:8px; height:8px; border-radius:50%; display:inline-block; margin-right:6px;}
+  .u-arrow{color:var(--ink-faint); font-size:16px;}
+
+  /* ---------- Status board (signature element) ---------- */
+  .board{
+    display:flex; gap:2px; overflow-x:auto; overflow-y:visible; margin-bottom:22px;
+    border:1px solid var(--primary); border-radius:10px;
+  }
+  .board::-webkit-scrollbar{height:0;}
+  .board-cell{
+    flex:1 1 0; min-width:130px; min-height:104px;
+    background:var(--primary);
+    color:#EAF1EE;
+    padding:18px 16px;
+    display:flex; flex-direction:column; justify-content:center;
+    position:relative;
+    border-right:1px solid rgba(255,255,255,0.12);
+  }
+  .board-cell:last-child{border-right:none;}
+  .board-cell.active{background:var(--amber); color:var(--primary);}
+  .board-cell .b-label{
+    font-size:12px; text-transform:uppercase; letter-spacing:.09em; opacity:.9; font-weight:700;
+  }
+  .board-cell .b-num{
+    font-family:'IBM Plex Mono',monospace; font-size:42px; font-weight:600; line-height:1.15; margin-top:8px;
+  }
+  .board-cell .b-sub{font-size:12px; opacity:.8; margin-top:4px; font-family:'IBM Plex Mono',monospace;}
+
+  /* ---------- Controls ---------- */
+  .controls{
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+    gap:12px; margin-bottom:16px;
+  }
+  .tabs{display:flex; gap:6px; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:4px;}
+  .tab{
+    border:none; background:transparent; padding:8px 14px; border-radius:7px;
+    font-size:13px; font-weight:600; color:var(--ink-soft);
+  }
+  .tab.active{background:var(--primary); color:#fff;}
+  .area-select{
+    display:flex; align-items:center; gap:8px; font-size:13px; color:var(--ink-soft);
+  }
+  .area-select select{
+    border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:13px;
+    background:#fff; color:var(--ink); font-family:inherit; font-weight:600;
+  }
+  .locked-area{
+    display:flex; align-items:center; gap:8px; font-size:13px; color:var(--ink-soft);
+    background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px 14px;
+  }
+
+  /* ---------- Table ---------- */
+  .panel{
+    background:var(--panel); border:1px solid var(--line); border-radius:12px;
+    box-shadow:var(--shadow); overflow:hidden; margin-bottom:24px;
+  }
+  .panel-head{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 18px; border-bottom:1px solid var(--line);
+  }
+  .panel-head h3{font-size:14.5px; color:var(--primary);}
+  .panel-head .count{font-size:12px; color:var(--ink-faint); font-family:'IBM Plex Mono',monospace;}
+  table{width:100%; border-collapse:collapse; font-size:14.5px;}
+  .table-scroll{max-height:760px; min-height:560px; overflow-y:auto;}
+  thead th{
+    text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.06em;
+    color:var(--ink-faint); font-weight:600; padding:12px 16px; border-bottom:1px solid var(--line);
+    background:#FAFBF9; position:sticky; top:0; z-index:1;
+  }
+  tbody td{padding:25px 18px; border-bottom:1px solid var(--line); vertical-align:middle;}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:hover{background:#FAFBF9;}
+  .emp-name{font-weight:600; font-size:14.5px;}
+  .emp-area{font-size:12px; color:var(--ink-faint); margin-top:2px;}
+  .badge{
+    display:inline-flex; align-items:center; gap:5px; padding:4px 9px; border-radius:999px;
+    font-size:11px; font-weight:600; white-space:nowrap;
+  }
+  .badge.motivo-enfermedad{background:var(--brick-tint); color:var(--brick);}
+  .badge.motivo-vacaciones{background:var(--teal-tint); color:var(--teal);}
+  .badge.motivo-personal{background:var(--amber-tint); color:var(--amber);}
+  .badge.motivo-sinmotivo{background:#EDEDED; color:#6B6B6B;}
+  .badge.motivo-tramite{background:#E7EEF8; color:#3E6491;}
+  .status{font-size:11px; font-weight:600; padding:3px 8px; border-radius:6px;}
+  .status.en-curso{background:var(--brick-tint); color:var(--brick);}
+  .status.programada{background:var(--amber-tint); color:var(--amber);}
+  .status.finalizada{background:#EEF0EE; color:var(--ink-faint);}
+  .date-cell{font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--ink-soft);}
+  .empty-state{padding:36px 20px; text-align:center; color:var(--ink-faint); font-size:13.5px;}
+
+  /* ---------- Listado continuo ---------- */
+  .cl-wrap{max-height:820px; min-height:560px; overflow-y:auto;}
+  .cl-divider{
+    position:sticky; top:0; z-index:1;
+    background:var(--primary-tint); color:var(--primary-soft);
+    font-size:11px; text-transform:uppercase; letter-spacing:.08em; font-weight:700;
+    padding:17px 20px; border-bottom:1px solid var(--line); border-top:1px solid var(--line);
+  }
+  .cl-divider[data-cat="hoy"]{background:var(--brick-tint); color:var(--brick);}
+  .cl-divider[data-cat="7dias"]{background:var(--amber-tint); color:var(--amber);}
+  .cl-divider[data-cat="anteriores"]{background:#EEF0EE; color:var(--ink-faint);}
+  .cl-row{
+    display:flex; align-items:center; gap:14px;
+    padding:14px 16px; border-bottom:1px solid var(--line);
+  }
+  .cl-row:hover{background:#FAFBF9;}
+  .cl-date{width:78px; flex-shrink:0;}
+  .cl-date-main{font-size:14px; color:var(--ink); font-weight:600;}
+  .cl-date-sub{font-size:11.5px; color:var(--ink-faint); margin-top:1px;}
+  .cl-mid{flex:1; min-width:0;}
+  .cl-right{display:flex; align-items:center; gap:8px; flex-shrink:0; flex-wrap:wrap; justify-content:flex-end;}
+
+  @media (max-width:640px){
+    .cl-row{flex-wrap:wrap;}
+    .cl-date{width:auto;}
+    .cl-right{width:100%; justify-content:flex-start; margin-top:4px;}
+  }
+
+  /* ---------- Alerts panel ---------- */
+  .alert-panel .panel-head{background:var(--primary); border-bottom:none;}
+  .alert-panel .panel-head h3{color:#fff;}
+  .alert-panel .panel-head .count{color:rgba(255,255,255,0.65);}
+  .alert-body{padding:26px 22px;}
+  .alert-row{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:24px 0; border-bottom:1px solid var(--line);
+  }
+  .alert-row:last-child{border-bottom:none;}
+  .alert-list-scroll{max-height:680px; min-height:480px; overflow-y:auto; padding-right:4px;}
+  .alert-who{font-size:14.5px; font-weight:600;}
+  .alert-detail{font-size:12.5px; color:var(--ink-faint); margin-top:3px;}
+  .alert-actions{display:flex; gap:6px;}
+  .btn-chan{
+    border:1px solid var(--line); background:#fff; border-radius:7px; padding:6px 10px;
+    font-size:11.5px; font-weight:600; color:var(--ink-soft); display:flex; align-items:center; gap:5px;
+  }
+  .btn-chan:hover{border-color:var(--primary-soft); color:var(--primary-soft);}
+  .btn-chan.sent{background:var(--teal-tint); border-color:var(--teal); color:var(--teal);}
+  .btn-send-all{
+    background:var(--amber); color:var(--primary); border:none; border-radius:8px;
+    padding:9px 16px; font-size:12.5px; font-weight:700;
+  }
+  .btn-send-all:hover{filter:brightness(0.95);}
+  .alert-empty{color:var(--ink-faint); font-size:13px; padding:6px 0;}
+  .alert-log{margin-top:14px; padding-top:14px; border-top:1px dashed var(--line);}
+  .alert-log-title{font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-faint); font-weight:600; margin-bottom:8px;}
+  .log-entry{font-size:12px; color:var(--ink-soft); font-family:'IBM Plex Mono',monospace; padding:3px 0;}
+
+  .note{
+    font-size:12px; color:var(--ink-faint); background:var(--primary-tint); border-radius:8px;
+    padding:10px 12px; margin-top:6px; line-height:1.5;
+  }
+  .note b{color:var(--primary-soft);}
+
+  footer.app-footer{
+    text-align:center; font-size:11.5px; color:var(--ink-faint); padding:18px 0 4px;
+  }
+
+  @media (max-width:640px){
+    .topbar{flex-wrap:wrap;}
+    thead{display:none;}
+    table, tbody, tr, td{display:block; width:100%;}
+    tbody tr{padding:12px 16px; border-bottom:1px solid var(--line);}
+    tbody td{padding:3px 0; border-bottom:none;}
+    td[data-label]::before{
+      content: attr(data-label); display:block; font-size:10px; text-transform:uppercase;
+      letter-spacing:.06em; color:var(--ink-faint); font-weight:600; margin-bottom:2px;
+    }
+    .controls{flex-direction:column; align-items:stretch;}
+    .tabs{overflow-x:auto;}
+  }
+
+  /* ---------- Mejoras de ergonomía móvil ---------- */
+  @media (max-width:640px){
+    #app{padding:0 12px 40px;}
+    .topbar{padding:16px 0 14px; margin-bottom:16px;}
+    .brand-mark{width:40px; height:40px; border-radius:10px;}
+    .brand-text h1{font-size:17px;}
+    .board{margin-bottom:18px;}
+    .board-cell{min-width:112px; min-height:124px; padding:18px 14px;}
+    .board-cell .b-label{font-size:11px;}
+    .board-cell .b-num{font-size:34px;}
+    .controls{gap:10px; margin-bottom:14px;}
+    .tabs{width:100%; padding:5px;}
+    .tab{min-height:46px; padding:12px 16px; font-size:13px;}
+    .area-select, .locked-area{width:100%; min-height:48px;}
+    .area-select select{flex:1; min-height:48px; font-size:15px;}
+    .locked-area{padding:12px 14px;}
+    .panel{border-radius:12px; margin-bottom:18px;}
+    .panel-head{min-height:62px; padding:18px 16px;}
+    .panel-head h3{font-size:15px;}
+    .table-scroll{min-height:520px; max-height:70vh; overflow-y:auto;}
+    .cl-wrap{min-height:560px; max-height:75vh; overflow-y:auto;}
+    .alert-list-scroll{min-height:420px; max-height:65vh; overflow-y:auto;}
+    tbody tr{padding:16px 16px;}
+    tbody td{padding:7px 0; font-size:15px;}
+    .emp-name{font-size:15.5px;}
+    .badge{padding:7px 11px; font-size:11.5px;}
+    .status{padding:6px 9px;}
+    .cl-row{padding:20px 16px; gap:12px;}
+    .cl-date{width:82px;}
+    .cl-date-main{font-size:15px;}
+    .cl-date-sub{font-size:12px;}
+    .cl-right{gap:8px; margin-top:8px;}
+    .btn-chan{min-height:44px; padding:10px 13px; font-size:12px;}
+    .btn-send-all{width:100%; min-height:48px; font-size:13px;}
+    .alert-body{padding:18px 16px;}
+    .alert-row{align-items:flex-start; flex-direction:column; gap:12px; padding:18px 0;}
+    .alert-actions{width:100%; display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+    .alert-actions .btn-chan{justify-content:center; width:100%;}
+    .note{padding:13px 14px;}
+    .login-card{padding:32px 20px;}
+    .user-option{min-height:64px; padding:16px;}
+  }
+
+
+  /* ---------- Segunda ampliación vertical ---------- */
+  @media (max-width:640px){
+    .board-cell{min-height:150px; padding:24px 16px;}
+    .board-cell .b-num{font-size:38px; margin-top:10px;}
+    .panel-head{min-height:62px; padding:18px 18px;}
+    tbody tr{padding:22px 18px;}
+    tbody td{padding:9px 0;}
+    .cl-row{padding:20px 18px; min-height:92px;}
+    .cl-divider{padding:16px 18px;}
+    .alert-row{padding:18px 0;}
+    .alert-body{padding:22px 18px;}
+    .user-option{min-height:76px; padding:20px 18px;}
+  }
+
+
+  /* ---------- Área de registros ampliada ---------- */
+
+
+  /* =========================================================
+     V4 - VISIBILIDAD DE REGISTROS
+     Cinco registros simultáneos + scroll general de página
+     ========================================================= */
+
+  /* Los divisores ("ANTERIORES", "HOY", etc.) ocupan poco espacio. */
+  .cl-divider{
+    padding:7px 16px !important;
+    min-height:0 !important;
+    line-height:1.25;
+  }
+
+  /* El listado continuo crece con su contenido: sin ventana interna. */
+  .cl-wrap{
+    max-height:none !important;
+    min-height:0 !important;
+    overflow:visible !important;
+  }
+
+  /* Cinco filas de registro cómodas en escritorio. */
+  .cl-row{
+    min-height:86px;
+    padding:18px 18px !important;
+  }
+
+  /* La tabla por rango tampoco queda encerrada en una ventana baja. */
+  .table-scroll{
+    max-height:none !important;
+    min-height:0 !important;
+    overflow:visible !important;
+  }
+
+  /* Alertas: mostrar al menos cinco registros y dejar que la página crezca. */
+  .alert-list-scroll{
+    max-height:none !important;
+    min-height:0 !important;
+    overflow:visible !important;
+    padding-right:0;
+  }
+
+  .alert-row{
+    min-height:76px;
+    padding:16px 0 !important;
+  }
+
+  /* El panel puede crecer verticalmente junto con los registros. */
+  .panel{
+    overflow:visible;
+  }
+
+  /* En móvil: mantener las filas suficientemente altas, pero sin
+     encerrar los registros en una caja con scroll propio. */
+  @media (max-width:640px){
+    .cl-divider{
+      padding:7px 14px !important;
+      font-size:10px;
+    }
+
+    .cl-wrap,
+    .table-scroll,
+    .alert-list-scroll{
+      max-height:none !important;
+      min-height:0 !important;
+      overflow:visible !important;
+    }
+
+    .cl-row{
+      min-height:94px;
+      padding:18px 16px !important;
+    }
+
+    .alert-row{
+      min-height:0;
+      padding:16px 0 !important;
+    }
+
+    /* El panel se adapta al número de registros y la página hace scroll. */
+    .panel{
+      overflow:visible !important;
+    }
+  }
+
+
+  /* =========================================================
+     V4_5 FINAL — TABLERO SUPERIOR DE SECTORES
+     El tablero mantiene el diseño original pero gana altura
+     para que nombre, indicador y subtítulo sean completamente
+     visibles y cómodos de seleccionar.
+     ========================================================= */
+
+  .board{
+    min-height:0;
+    margin-bottom:24px !important;
+    border-radius:12px;
+    overflow:visible;
+  }
+
+  .board-cell{
+    min-width:130px !important;
+    min-height:138px !important;
+    padding:24px 18px !important;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    border-right:2px solid rgba(255,255,255,0.16);
+  }
+
+  .board-cell .b-label{
+    font-size:13px !important;
+    line-height:1.3;
+    min-height:34px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .board-cell .b-num{
+    font-size:40px !important;
+    line-height:1.1;
+    margin-top:10px !important;
+  }
+
+  .board-cell .b-sub{
+    font-size:12px !important;
+    line-height:1.25;
+    margin-top:7px !important;
+  }
+
+  /* En pantallas angostas, el tablero conserva su altura y permite
+     desplazamiento horizontal si no entran todos los sectores. */
+  @media (max-width:640px){
+    .board{
+      margin-bottom:18px !important;
+      border-radius:10px;
+    }
+
+    .board-cell{
+      min-width:118px !important;
+      min-height:128px !important;
+      padding:20px 14px !important;
+    }
+
+    .board-cell .b-label{
+      font-size:11px !important;
+      min-height:30px;
+    }
+
+    .board-cell .b-num{
+      font-size:34px !important;
+      margin-top:8px !important;
+    }
+
+    .board-cell .b-sub{
+      font-size:11px !important;
+      margin-top:6px !important;
+    }
+  }

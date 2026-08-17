@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F3B36">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Tablero de Ausencias — V4_5 Final</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tablero-ausencias.css">
+</head>
+<body>
+<div id="app">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-mark">TA</div>
+        <div class="brand-text">
+          <h1>Tablero de Ausencias</h1>
+          <span>Gestión de personal</span>
+        </div>
+      </div>
+    </div>
+    <div id="login-screen">
+      <div class="login-card">
+        <span class="eyebrow">Ingreso por usuario</span>
+        <h2>¿Quién ingresa?</h2>
+        <p>Cada usuario ve únicamente los datos de su sector. El acceso "Gerencia General" ve todas las áreas.</p>
+        <div class="user-list" id="user-list"><button class="user-option">
+      <div>
+        <div class="u-name"><span class="u-area-dot" style="background:#BD5B45"></span>Susana</div>
+        <div class="u-meta">Jefa de Producción · Producción</div>
+      </div>
+      <div class="u-arrow">→</div>
+    </button><button class="user-option">
+      <div>
+        <div class="u-name"><span class="u-area-dot" style="background:#3F8F7A"></span>Pablo</div>
+        <div class="u-meta">Responsable de Calidad · Calidad</div>
+      </div>
+      <div class="u-arrow">→</div>
+    </button><button class="user-option">
+      <div>
+        <div class="u-name"><span class="u-area-dot" style="background:#3E6491"></span>Cristian</div>
+        <div class="u-meta">Coordinador de Logística · Logística</div>
+      </div>
+      <div class="u-arrow">→</div>
+    </button><button class="user-option">
+      <div>
+        <div class="u-name"><span class="u-area-dot" style="background:#E0972F"></span>Adriana</div>
+        <div class="u-meta">Jefa de Administración · Administración</div>
+      </div>
+      <div class="u-arrow">→</div>
+    </button><button class="user-option">
+      <div>
+        <div class="u-name"><span class="u-area-dot" style="background:#1F3B36"></span>Guillermo</div>
+        <div class="u-meta">Gerencia General · General</div>
+      </div>
+      <div class="u-arrow">→</div>
+    </button></div>
+      </div>
+    </div>
+  </div>
+
+<script src="tablero-ausencias.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js"));
+}
+</script>
+
+
+</body></html>
